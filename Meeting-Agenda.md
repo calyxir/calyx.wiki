@@ -1,0 +1,8 @@
+### Jan 19
+
+- NTT implementation: Try parallelizing the programs by either unrolling the Dahlia loops or writing a butterfly transform generator in Calyx.
+- Talked about pipelining operator and the need for interfaces that can catch when certain signals arrive.
+  - Some notion of how long a signal needs to stay "alive" for (in number of cycles) seems important when doing this.
+  - The interface should capture initiation intervals (II) for the pipeline
+- Relay
+  - Get VGG working to the point where the whole VGG program can be simulated on Verilator.
