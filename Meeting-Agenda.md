@@ -1,3 +1,8 @@
+### Next meeting
+
+- Relay demo
+- Systolic array speedup mystery updates
+
 ### Jan 19
 
 - NTT implementation: Try parallelizing the programs by either unrolling the Dahlia loops or writing a butterfly transform generator in Calyx.
