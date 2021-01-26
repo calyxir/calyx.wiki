@@ -1,3 +1,12 @@
+### Next meeting
+
+- Systolic array speedup mystery updates (postponed)
+- Relay
+  - Quantizing networks
+  - Testing integration
+- NTT
+  - Add milestone for compiling NTT-256.
+
 ### Jan 26
 - Relay demo
 - Merging https://github.com/cucapra/dahlia/pull/340
