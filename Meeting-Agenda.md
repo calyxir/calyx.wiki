@@ -2,6 +2,7 @@
 
 - Relay demo
 - Systolic array speedup mystery updates
+- Merging https://github.com/cucapra/dahlia/pull/340
 
 ### Jan 19
 
