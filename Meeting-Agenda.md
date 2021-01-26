@@ -1,8 +1,9 @@
-### Next meeting
-
+### Jan 26
 - Relay demo
-- Systolic array speedup mystery updates
 - Merging https://github.com/cucapra/dahlia/pull/340
+- NTT status/updates
+- Brief outline for steps needed to get FuTIL running on FGPAs
+- Systolic array speedup mystery updates (postponed)
 
 ### Jan 19
 
