@@ -6,6 +6,7 @@
   - Testing integration
 - NTT
   - Add milestone for compiling NTT-256.
+- Invoke ports
 
 ### Jan 26
 - Relay demo
