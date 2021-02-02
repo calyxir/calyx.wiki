@@ -8,6 +8,11 @@
   - Add milestone for compiling NTT-256.
 - Invoke ports
 
+### Fanout experiments
+ - Write generator for generating high fanout programs (with some variable to control fannout)
+ - run synthesis until this fails timing (with increasing variables)
+ - see if increasing nesting fixes this
+
 ### Jan 26
 - Relay demo
 - Merging https://github.com/cucapra/dahlia/pull/340
