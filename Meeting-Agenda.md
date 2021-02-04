@@ -1,6 +1,7 @@
 ### Next meeting
 - Merging #292.
 - Relay status and Dahlia frontend issues (if any)
+- State of demo website.
 
 ### Feb 2
 
