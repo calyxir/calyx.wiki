@@ -1,4 +1,8 @@
 ### Next meeting
+- Merging #292.
+- Relay status and Dahlia frontend issues (if any)
+
+### Feb 2
 
 - Systolic array speedup mystery updates (postponed)
 - Relay
@@ -7,11 +11,6 @@
 - NTT
   - Add milestone for compiling NTT-256.
 - Invoke ports
-
-### Fanout experiments
- - Write generator for generating high fanout programs (with some variable to control fannout)
- - run synthesis until this fails timing (with increasing variables)
- - see if increasing nesting fixes this
 
 ### Jan 26
 - Relay demo
