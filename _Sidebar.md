@@ -1,4 +1,4 @@
 - [Meeting Agenda](https://github.com/cucapra/calyx/wiki)
 - Type System for Signals
   - [Design](https://github.com/cucapra/calyx/wiki/Type-System-for-Signals)
-  - [Polymorphism](https://github.com/cucapra/calyx/wiki/TSS-Polymorphism)
+  - [Polymorphism](https://github.com/cucapra/calyx/wiki/TSS-Polymorphic)
