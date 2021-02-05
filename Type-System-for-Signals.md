@@ -1,5 +1,3 @@
-## Type System for Signals
-
 Design a type system for the signatures in Calyx that captures how long
 input and output signals need to be driven.
 
