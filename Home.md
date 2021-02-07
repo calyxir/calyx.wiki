@@ -4,6 +4,7 @@ Agendas and summaries for Calyx meetings
 - Merging #292.
 - Relay status and Dahlia frontend issues (if any)
 - State of demo website.
+  - For the future, maybe: setting up a "marketing" website, GitHub Discussions.
 
 ### Feb 2
 
