@@ -1,6 +1,10 @@
 Agendas and summaries for Calyx meetings
 
 ### Next meeting
+
+- Interpreter design discussion.
+
+### Feb 15
 - Merging #292.
 - Relay status and Dahlia frontend issues (if any)
 - State of demo website.
