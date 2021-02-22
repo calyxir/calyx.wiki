@@ -3,6 +3,9 @@ Agendas and summaries for Calyx meetings
 ### Next meeting
 
 - Interpreter design discussion.
+- [Adrian] ADA demo.
+- Exponentiation?
+- Public-facing website update?
 
 ### Feb 15
 - Merging #292.
