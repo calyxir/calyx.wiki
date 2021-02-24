@@ -2,7 +2,18 @@
 
 Hardware components distinguish between *instantiation* and *invocation*.
 A hardware instance can be invoked multiple times.
-How do we typecheck multiple invocations of the same hardware component?
+How do we typecheck multiple, chained invocations of the same hardware component?
+
+We use the following interface for `mult`:
+```
+component mult<G, @latency(L)>(@exact(G, G+L) go,
+                               @within(G, G+1) left,
+                               @within(G, G+1) right) -> (
+                               @exact(G+L, G+L+1) done,
+                               @exact(G+L, G+L+2) out)
+```
+Note that the `out` signal is live for **two** cycles after the execution of
+the component.
 
 Example (`mult` is a multiplier and `r` is a register):
 ```C
@@ -156,10 +167,31 @@ Therefore, the lifetime of the guard is:
 ```
 G = f1 ∩ ([m0.G + m0.L, m0.G + m0.L + 1] ∪ [m1.G + m1.L, m1.G + m1.L + 1])
   = [f1.s, f1.e] ∩ ([f1.e, f1.e + 1] ∪ [f2.e, f2.e + 1])
-  = f1 ∩ ([f1.e, f1.e + 1] ∪ [f2.e, f2.e + 1])
   = [f1.e, f1.e]
 ```
 
-> This seems to have caught a subtle, off-by-one bug in the go/done protocol
-> specification: the go signal should be live for the one cycle when the done
-> cycle is live.
+We seem to have caught a subtle bug in the go/done protocol.
+When using the latency-insensitive interface, if the go signal has to
+necessarily be kept alive for one signal—there is no way for a parent to switch
+off the `go` signal in the same cycle when the `done` signal becomes high.
+More information in [this issue][go-done-issue].
+
+For now, we can fix this by updating the interface to be:
+```
+component mult<G, @latency(L)>(@exact(G, G+L+1) go,
+                               @within(G, G+1) left,
+                               @within(G, G+1) right) -> (
+                               @exact(G+L, G+L+1) done,
+                               @exact(G+L, G+L+2) out)
+```
+
+Given this new interface, we have a new equalities: `f1.e = m0.G + m0.L + 1`
+and `f2.e = m1.G + m1.L + 1`.
+We can simplify the lifetime `G` to be:
+```
+G = f1 ∩ ([m0.G + m0.L, m0.G + m0.L + 1] ∪ [m1.G + m1.L, m1.G + m1.L + 1])
+  = [f1.s, f1.e] ∩ ([f1.e - 1, f1.e] ∪ [f2.e - 1, f2.e])
+  = [f1.e - 1, f1.e]
+```
+
+[go-done-issue]: https://github.com/cucapra/calyx/issues/405
