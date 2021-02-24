@@ -54,7 +54,7 @@ respectively.
 
 Next, we generate a constraint for the lifetime of the `go` signal:
 ```
-[m0.G, m0.G + 1] \union [m1.G, m1.G + 1] = f1 \union f2
+[m0.G, m0.G + 1] ∪ [m1.G, m1.G + 1] = f1 ∪ f2
 ```
 This states that the lifetime of the `go` signal derived from the two
 invocations should be equal to the lifetime of the signals generated from the
@@ -70,21 +70,21 @@ The reason for this complication is because the guarded expression (`10`) might
 
 Given the lifetimes of the guard and the expression:
 ```C
-10 // {0, \inf}
-f.out == 1 ^ f.out == 2 // f1 \union f2
+10 // {0, ∞}
+f.out == 1 ^ f.out == 2 // f1 ∪ f2
 ```
 the lifetime of the RHS is:
 ```
-(f1 \union f2) \intersect {0, \inf}
+(f1 ∪ f2) ∩ {0, ∞}
 ```
 
 In general, the lifetime of a guarded expression `g ? e` is `lifetime(g)
-\intersect lifetime(e)`.
+∩ lifetime(e)`.
 
 Using the RHS constraint, we can calculate the constraint for the left port,
 which needs to be driven for one cycle after the go signal is driven:
 ```
-[m0.G, m0.G + 1] \union [m1.G, m1.G + 1] \subset f2 \union f3
+[m0.G, m0.G + 1] ∪ [m1.G, m1.G + 1] \subset f2 ∪ f3
 ```
 
 #### `mult.right = ...`
@@ -110,21 +110,21 @@ and the second one (`m1`).
 
 `mult.out` is available during:
 ```
-L = [m0.G + m0.L, m0.G + m0.L + 1] \union
+L = [m0.G + m0.L, m0.G + m0.L + 1] ∪
     [m1.G + m1.L, m1.G + m1.L + 1]
 ```
 
 Using the invocation constraints on `m0` and `m1`, we can derive:
 ```
-L = [f1.e, f1.e + 1] \union [f2.e, f2.e + 1]
+L = [f1.e, f1.e + 1] ∪ [f2.e, f2.e + 1]
 ```
 
 For the expression `f.out == 2 ? mult.out`, we get the lifetime:
-`L \intersect f2`.
+`L ∩ f2`.
 
 Finally, the lifetime for the complete RHS for `mult.right` is:
 ```
-({0, \inf} \intersect f1) \union (L \intersect f2)
+({0, ∞} ∩ f1) ∪ (L ∩ f2)
 ```
 
 #### FSM Constraints
@@ -154,9 +154,9 @@ To calculate the lifetime of the guard, we use the fact that the guard is
 true only when all the conjuncts are also true.
 Therefore, the lifetime of the guard is:
 ```
-G = f1 \intersect ([m0.G + m0.L, m0.G + m0.L + 1] \union [m1.G + m1.L, m1.G + m1.L + 1])
-  = [f1.s, f1.e] \intersect ([f1.e, f1.e + 1] \union [f2.e, f2.e + 1])
-  = f1 \intersect ([f1.e, f1.e + 1] \union [f2.e, f2.e + 1])
+G = f1 ∩ ([m0.G + m0.L, m0.G + m0.L + 1] ∪ [m1.G + m1.L, m1.G + m1.L + 1])
+  = [f1.s, f1.e] ∩ ([f1.e, f1.e + 1] ∪ [f2.e, f2.e + 1])
+  = f1 ∩ ([f1.e, f1.e + 1] ∪ [f2.e, f2.e + 1])
   = [f1.e, f1.e]
 ```
 
