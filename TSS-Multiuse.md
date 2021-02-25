@@ -34,6 +34,14 @@ mult.right = f.out == 1 ? r.out;
 mult.right = f.out == 2 ? mult.out;
 ```
 
+This example is interesting because it demonstrates *chaining* where the output
+from the first invocation of `mult` is used as an input to the second
+invocation of `mult`.
+This style of input/output chaining is common in accumulators.
+For example, a dot product computation can send the two inputs every cycle and
+have the multiply-accumulate unit perform the multiplication and sum it with
+the currently accumulated value.
+
 **Key Idea**: A read can be driven by *any* write. Check each read using
 every drive available.
 
@@ -138,6 +146,16 @@ Finally, the lifetime for the complete RHS for `mult.right` is:
 ({0, ∞} ∩ f1) ∪ (L ∩ f2)
 ```
 
+The requirement for the LHS is:
+```
+[m0.G, m0.G + 1] ∩ [m1.G, m1.G + 1]
+```
+
+And we need to show:
+```
+[m0.G, m0.G + 1] ∩ [m1.G, m1.G + 1] \subset ({0, ∞} ∩ f1) ∪ (L ∩ f2)
+```
+
 #### FSM Constraints
 
 The final set of constraints are generated from the FSM definition itself:
@@ -192,6 +210,49 @@ We can simplify the lifetime `G` to be:
 G = f1 ∩ ([m0.G + m0.L, m0.G + m0.L + 1] ∪ [m1.G + m1.L, m1.G + m1.L + 1])
   = [f1.s, f1.e] ∩ ([f1.e - 1, f1.e] ∪ [f2.e - 1, f2.e])
   = [f1.e - 1, f1.e]
+```
+
+This shows that the guard for the following assignment is live during the
+cycle `[f1.e - 1, f1.e]`.
+```
+f.in = f.out == 1 & mult.done ? 2;
+```
+
+This gives us a way to relate `f1` and `f2`: since a value written to the
+input port of a register (`f`) becomes available one cycle after, we can
+say:
+```
+f2.s = f1.e
+```
+
+We don't say `f1.s = f1.e + 1` because `f1.s` and `f1.e` are not *intervals*,
+they are points that define the interval.
+The correct way to read the equation is, "`f2` starts in the cycle when `f1`
+ends".
+`f1` and `f2` are still disjoint.
+
+#### Proving Chaining Complete
+
+To finish of this example, we can use the relationship between the FSM states
+to prove the chaining of `mult.out` correct.
+
+We have the following equation for lifetime of `mult.out`:
+```
+L = [m0.G + m0.L, m0.G + m0.L + 2] ∪
+    [m1.G + m1.L, m1.G + m1.L + 2]
+  = [f1.e - 1, f1.e + 1] ∪ [f2.e - 1, f2.e + 1]
+  = [f2.e - 1, f2.s + 1] ∪ [f2.e - 1, f2.e + 1]
+```
+
+Next, we intersect it with the lifetime of the guard `f.out == 2`:
+```
+L ∩ f2 = [f2.e - 1, f2.s + 1] ∪ [f2.e - 1, f2.e + 1] ∩ [f2.s, f1.e]
+       = [f2.s, f2.s + 1]
+```
+
+Using this, we can prove `mult.right` reads valid values:
+```
+[m0.G, m0.G + 1] ∩ [m1.G, m1.G + 1] \subset ({0, ∞} ∩ f1) ∪ (L ∩ f2)
 ```
 
 [go-done-issue]: https://github.com/cucapra/calyx/issues/405
