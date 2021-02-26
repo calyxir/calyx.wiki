@@ -35,7 +35,7 @@ component mult<G, @static(L)>(@hold(G, G+L) go,
 There are three components in this interface:
 1. `G`: A callee parameter that states which cycle `mult` starts its execution in.
    In type systems land, `G` is *universally quantified*.
-2. `L`: The latency of the `mult` unit. In type systems land, `G` is
+2. `L`: The latency of the `mult` unit. In type systems land, `L` is
    *existentially quantified*.
 3. `@hold(G, G+1)`: The drive requirement (resp. guarantee) for inputs (resp. outputs).
    States that the signal is driven between cycles `G` and `G+1`.
@@ -108,7 +108,7 @@ Again, the constraint demands *strict equality* and again the right hand
 side fails.
 Yet another bug vanquished by the type system.
 
-#### `mult.left = mult.out`
+#### `mod.left = mult.out`
 The assignment generates a drive constraint:
 ```
 [m1.G, m1.G + 1] ⊆ [m0.G + m0.L, m0.G + m0.L + 1]
@@ -117,7 +117,7 @@ The assignment generates a drive constraint:
 This constraint is valid since `m1.G = m0.G + m0.L`. The type system has
 proved that the chained use of `mult.out` is correct!
 
-#### `mult.right = 20`
+#### `mod.right = 20`
 The final assignment demonstrates why the weaker, containment requirement is
 useful for input signals:
 ```
