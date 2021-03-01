@@ -4,7 +4,7 @@ Agendas and summaries for Calyx meetings
 - welcome YoungSeok (?)
 - Interpreter updates
 - TVM
-- go / done interface
+- [go / done interface](https://github.com/cucapra/calyx/issues/405)
 
 ### Feb 22
 
