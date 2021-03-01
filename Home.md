@@ -1,6 +1,12 @@
 Agendas and summaries for Calyx meetings
 
-### Next meeting
+### Mar 1
+- welcome YoungSeok (?)
+- Interpreter updates
+- TVM
+- go / done interface
+
+### Feb 22
 
 - Interpreter design discussion.
 - [Adrian] ADA demo.
