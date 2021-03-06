@@ -1,5 +1,10 @@
 Agendas and summaries for Calyx meetings
 
+### Mar 8
+- A real fixed point library and numeric system
+  - The current library isn't that good and well tested
+  - The FP operators are the same as the bitnum ones. No reason to keep them separate.
+
 ### Mar 1
 - welcome YoungSeok (?)
 - Interpreter updates
