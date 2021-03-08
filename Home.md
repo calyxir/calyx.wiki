@@ -4,6 +4,7 @@ Agendas and summaries for Calyx meetings
 - A real fixed point library and numeric system
   - The current library isn't that good and well tested
   - The FP operators are the same as the bitnum ones. No reason to keep them separate.
+- Only if there's time: brief overview of modules thoughts ([#419](https://github.com/cucapra/calyx/discussions/419)).
 
 ### Mar 1
 - welcome YoungSeok (?)
