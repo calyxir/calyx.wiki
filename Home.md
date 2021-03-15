@@ -4,7 +4,7 @@ Agendas and summaries for Calyx meetings
 
 - Recap of fixed-point progress from Chris ([#421](https://github.com/cucapra/calyx/pull/421#event-4454643343))
 - Griffin; Finding a new meeting time
-- Onboarding Andrii
+- Welcoming & onboarding Andrii
 
 ### Mar 8
 - A real fixed point library and numeric system
