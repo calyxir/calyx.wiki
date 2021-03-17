@@ -1,6 +1,14 @@
 Agendas and summaries for Calyx meetings
 
-### Next meeting
+### March 19
+
+- Chris: Update on FP and other open PRs
+- YooNa & Karen: Current state of interpreter + planning a demo
+- Alex, Andrii: Demo implementation & next steps
+- Griffin: Update + Next steps
+- General state of issues and PR (let's start knocking them off!)
+
+### March 15
 
 - Recap of fixed-point progress from Chris ([#421](https://github.com/cucapra/calyx/pull/421#event-4454643343))
 - Griffin; Finding a new meeting time
