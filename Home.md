@@ -2,7 +2,7 @@ Agendas and summaries for Calyx meetings
 
 ### March 19
 
-- Chris: Update on FP and other open PRs
+- Chris: Update on FP, FP representation, and other open PRs
 - YooNa & Karen: Current state of interpreter + planning a demo
 - Alex, Andrii: Demo implementation & next steps
 - Griffin: Update + Next steps
