@@ -1,5 +1,10 @@
 Agendas and summaries for Calyx meetings
 
+### March 26
+
+- Graph coloring merger (#444)
+- Two's complement fixed-point (#445)
+
 ### March 19
 
 - Chris: Update on FP, FP representation, and other open PRs
