@@ -4,6 +4,7 @@ Agendas and summaries for Calyx meetings
 
 - Graph coloring merger (#444)
 - Two's complement fixed-point (#445)
+- Recap the group timing fix (#446)
 
 ### March 19
 
