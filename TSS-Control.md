@@ -1,4 +1,4 @@
-### Polymorphism
+### Control-based Verification
 
 There are two essential reasoning principles needed in this system:
 1. *Reasoning about Temporal Facts*: Requirements and guarantees for signals
@@ -35,7 +35,7 @@ invocations while `mult.valid` denotes that the output has been computed.
 start<S>():
   m0 = mult[G = S]  // Starts at time S
   init = r.out;     // init is a wire, r is a register
-  jmp loop<S>(m0, init);
+  jmp pipe<S>(m0, init);
 
 pipe<P>(ml: [P, P + mult.L], left: [P, P + 1]):
   ml.left = left; ml.right = ...;
