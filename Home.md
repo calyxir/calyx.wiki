@@ -6,6 +6,7 @@ Agendas and summaries for Calyx meetings
 - Two's complement fixed-point (#445)
 - Recap the group timing fix (#446)
 - Chris gave a great ADA talk!
+- Primitive vs. non-primitive component signatures (#457)
 
 ### March 19
 
