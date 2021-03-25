@@ -44,7 +44,7 @@ pipe<P>(ml: [P, P + mult.L], left: [P, P + 1]):
   br cond,
     // Tie output of previous invocation to next invocation.
     pipe<T>(mp, ml.out),
-    exit<T>(ml.out)
+    finish<T>(ml.out)
 
 // Another funky "zero"-time block
 finish<F>(out: [F, F + 1]):
