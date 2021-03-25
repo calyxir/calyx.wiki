@@ -43,7 +43,7 @@ pipe<P>(ml: [P, P + mult.L], left: [P, P + 1]):
   mp = mult[G = ml.done] @ {T = P + mult.L}
   br cond,
     // Tie output of previous invocation to next invocation.
-    loop<T>(mp, ml.out),
+    pipe<T>(mp, ml.out),
     exit<T>(ml.out)
 
 // Another funky "zero"-time block
