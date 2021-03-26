@@ -3,7 +3,7 @@ Agendas and summaries for Calyx meetings
 ### March 26
 
 - Graph coloring merger (#444)
-  - and how it broke performance
+  - and how it broke performance (#459)
 - Two's complement fixed-point (#445)
 - Recap the group timing fix (#446)
 - Chris gave a great ADA talk!
