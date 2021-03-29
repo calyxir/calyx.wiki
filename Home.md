@@ -1,5 +1,10 @@
 Agendas and summaries for Calyx meetings
 
+### Next Meeting
+- Karen: Is #327 done?
+- Alex: Constants in invoke #447
+- Andrii: Bounded Loops #338
+
 ### March 26
 
 - Graph coloring merger (#444)
