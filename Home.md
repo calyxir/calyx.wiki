@@ -5,7 +5,7 @@ Agendas and summaries for Calyx meetings
 - Alex: Constants in invoke #447
 - Andrii: Bounded Loops #338
 - Recap of fixed-point progress (and removal of constants)
-- Register unsharing (griffin and sundry)
+- Griffin: thoughts about register unsharing
 
 ### March 26
 
