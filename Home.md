@@ -3,6 +3,7 @@ Agendas and summaries for Calyx meetings
 ### Next Meeting
 - Andrii: Figure out locations in source code to change to implement bounded loops
 - Alex: Figure out why the second example in `infer-static-timing` fails
+- Chris: Fixed point stuff with his fixed point friends
 
 ### April 2
 - Karen: Is #327 done?
