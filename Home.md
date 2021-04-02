@@ -4,6 +4,7 @@ Agendas and summaries for Calyx meetings
 - Karen: Is #327 done?
 - Alex: Constants in invoke #447
 - Andrii: Bounded Loops #338
+- Recap of fixed-point progress (and removal of constants)
 
 ### March 26
 
